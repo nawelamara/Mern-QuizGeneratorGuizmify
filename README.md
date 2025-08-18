@@ -1,15 +1,15 @@
-📌 Project Title
+ Project Title
 
 Quizmify – Intelligent Quiz Management System
 
-📄 Description
+ *Description
 
 Quizmify is a full-stack web application designed to simplify the creation, management, and participation in quizzes. Built with the MERN stack (MongoDB, Express.js, React.js, Node.js),
 it allows Admins, Teachers, and Students to interact within a secure and structured platform. Teachers can scrape quiz data via the Open Trivia DB API,
 create custom quizzes, and generate secure vouchers. Students use these vouchers to access quizzes and view results. Admins can manage users and view overall statistics.
 The system supports role-based access, real-time scoring, and a clean, responsive UI.
 
-🚀 Features
+* Features
 
 🔐 Role-based authentication (Admin / Teacher / Student)
 
