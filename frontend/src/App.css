@@ -1,0 +1,108 @@
+@keyframes float {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
+  
+  @keyframes glow {
+    0% {
+      box-shadow: 0 0 5px rgba(107, 60, 233, 0.6);
+    }
+    50% {
+      box-shadow: 0 0 15px rgba(107, 60, 233, 0.8);
+    }
+    100% {
+      box-shadow: 0 0 5px rgba(107, 60, 233, 0.6);
+    }
+  }
+  
+  @keyframes pulse {
+    0% {
+      opacity: 0.8;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0.8;
+    }
+  }
+  
+  .card-glow {
+    animation: glow 3s infinite ease-in-out;
+  }
+  
+  .floating {
+    animation: float 6s infinite ease-in-out;
+  }
+  
+  .pulse {
+    animation: pulse 3s infinite ease-in-out;
+  }
+  
+  .btn-hover-effect:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(107, 60, 233, 0.3);
+    transition: all 0.3s ease;
+  }
+  
+  .space-bg {
+    background-image: 
+      radial-gradient(circle at 50% 50%, rgba(107, 60, 233, 0.3) 0%, transparent 40%),
+      linear-gradient(to bottom, #0f172a, #020617);
+  }
+  
+  .quiz-option {
+    transition: all 0.3s ease;
+  }
+  
+  .quiz-option:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 15px rgba(107, 60, 233, 0.5);
+  }
+  
+  .quiz-option.selected {
+    border-color: #6C3CE9;
+    background-color: rgba(108, 60, 233, 0.15);
+  }
+  
+  .quiz-option.correct {
+    border-color: #2FDD92;
+    background-color: rgba(47, 221, 146, 0.15);
+  }
+  
+  .quiz-option.incorrect {
+    border-color: #FD3A69;
+    background-color: rgba(253, 58, 105, 0.15);
+  }
+  
+  .progress-bar {
+    height: 8px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #6C3CE9, #1B9CFC);
+    transition: width 0.3s ease;
+  }
+  
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #0f172a;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #6C3CE9;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #5025d1;
+  }
