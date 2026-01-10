@@ -1,45 +1,47 @@
 const express = require('express');
 const dotenv = require('dotenv');
 const mongoose = require('mongoose');
-const path = require('path');
 const cors = require('cors');
+
 // Load environment variables
-dotenv.config({ path: './.env' });
+dotenv.config();
 
 // Initialize Express app
-const App = express();
-App.use(cors({
-  origin: 'http://localhost:5173', // allow requests from your Vite frontend
-  credentials: true // if you’re sending cookies or auth headers
+const app = express();
+
+// ✅ CORS (allow deployed frontend)
+app.use(cors({
+  origin: [
+    'http://localhost:5173',        // local dev
+    'https://your-frontend.vercel.app' // deployed frontend
+  ],
+  credentials: true
 }));
 
 // Middleware
-App.use(express.json()); // Parse JSON requests
-App.use(express.urlencoded({ extended: true })); // Parse URL-encoded requests
-App.use('/quizzes', require('./routes/quizRoutes'));
-
-// Serve static files from the frontend (if applicable)
-App.use(express.static(path.join(__dirname, '../Frontend/frontend')));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 // Routes
 const userRoutes = require('./routes/userRoutes');
 const quizRoutes = require('./routes/quizRoutes');
-App.use('/users', userRoutes);
-App.use('/quizzes', quizRoutes); 
 
-// Connect to the database
-const DB = process.env.DATABASE.replace('<db_password>', process.env.DATABASE_PASSWORD);
+app.use('/users', userRoutes);
+app.use('/quizzes', quizRoutes);
+
+// Health check
+app.get('/', (req, res) => {
+  res.send('Backend is running 🚀');
+});
+
+// Database connection
 mongoose
-  .connect(DB)
-  .then(() => {
-    console.log('DB connected successfully');
-  })
-  .catch((err) => {
-    console.error('DB connection error:', err);
-  });
+  .connect(process.env.DATABASE)
+  .then(() => console.log('DB connected successfully'))
+  .catch(err => console.error('DB connection error:', err));
 
-// Start the server
-const port = process.env.PORT || 7777; // Use environment variable for port
-App.listen(port, () => {
+// Start server
+const port = process.env.PORT || 7777;
+app.listen(port, () => {
   console.log(`App is running on port ${port}...`);
 });
