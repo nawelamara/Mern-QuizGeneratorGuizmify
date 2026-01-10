@@ -13,7 +13,7 @@ const app = express();
 app.use(cors({
   origin: [
     'http://localhost:5173',        // local dev
-    'https://your-frontend.vercel.app' // deployed frontend
+    'https://frontendquiz-jet.vercel.app/' // deployed frontend
   ],
   credentials: true
 }));
