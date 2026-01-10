@@ -30,10 +30,10 @@ const AdminDashboard = () => {
         const token = localStorage.getItem('token');
         console.log('Fetching stats with token:', token);
         const [adminStatsResponse, quizStatsResponse] = await Promise.all([
-          axios.get('http://localhost:7777/quizzes/admin/stats', {
+          axios.get('https://mern-quizgeneratorguizmify.onrender.com/quizzes/admin/stats', {
             headers: { Authorization: `Bearer ${token}` },
           }),
-          axios.get('http://localhost:7777/quizzes/stats', {
+          axios.get('https://mern-quizgeneratorguizmify.onrender.com/quizzes/stats', {
             headers: { Authorization: `Bearer ${token}` },
           }),
         ]);
