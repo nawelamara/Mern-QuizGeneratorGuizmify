@@ -24,7 +24,7 @@ const [currentPage, setCurrentPage] = useState(1); // New state for current page
   const token = localStorage.getItem("token");
 
   try {
-    const res = await axios.get("http://localhost:7777/quizzes", {
+    const res = await axios.get("https://mern-quizgeneratorguizmify.onrender.com/quizzes", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -80,7 +80,7 @@ const [currentPage, setCurrentPage] = useState(1); // New state for current page
     try {
       const token = localStorage.getItem("token");
       await axios.post(
-        'http://localhost:7777/quizzes/vouchers/validate',
+        'https://mern-quizgeneratorguizmify.onrender.com/quizzes/vouchers/validate',
         { quizId: selectedQuizId, voucherCode },
         { headers: { Authorization: `Bearer ${token}` } }
       );
