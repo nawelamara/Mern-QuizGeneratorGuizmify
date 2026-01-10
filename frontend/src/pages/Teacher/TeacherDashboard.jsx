@@ -30,7 +30,7 @@ const TeacherDashboard = () => {
   const fetchQuizzes = useCallback(async () => {
     setLoading(true);
     try {
-      const response = await fetch(`http://localhost:7777/quizzes?createdBy=${user._id}`, {
+      const response = await fetch(`https://mern-quizgeneratorguizmify.onrender.com/quizzes?createdBy=${user._id}`, {
         method: "GET",
         headers: {
           Authorization: `Bearer ${user.token}`,
@@ -49,7 +49,7 @@ const TeacherDashboard = () => {
   const fetchStats = useCallback(async () => {
     try {
       const token = user.token;
-      const response = await axios.get('http://localhost:7777/quizzes/stats', {
+      const response = await axios.get('https://mern-quizgeneratorguizmify.onrender.com/quizzes/stats', {
         headers: { Authorization: `Bearer ${token}` },
       });
       console.log('Teacher Stats Response:', response.data);
@@ -77,7 +77,7 @@ const TeacherDashboard = () => {
 
     try {
       const token = user.token;
-      const response = await axios.delete(`http://localhost:7777/quizzes/attempt/${attemptId}`, {
+      const response = await axios.delete(`https://mern-quizgeneratorguizmify.onrender.com/quizzes/attempt/${attemptId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       console.log('Delete Attempt Response:', response.data);
